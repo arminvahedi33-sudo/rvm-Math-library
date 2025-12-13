@@ -440,6 +440,24 @@ namespace rvm
                         return nMat;
                 }
 
+                static Mat4 fromQuaternion(rvm::Quaternion q)
+                {
+                        rvm::Mat4 nMat = rvm::Mat4::Identity();
+
+                        nMat.data[0][1] = 2 * q.x * q.y - 2 * q.z * q.w;
+                        nMat.data[0][2] = 2 * q.z * q.x + 2 * q.y * q.w;
+                        nMat.data[1][0] = 2 * q.x * q.y + 2 * q.z * q.w;
+                        nMat.data[1][2] = 2 * q.y * q.z - 2 * q.x * q.w;
+                        nMat.data[2][0] = 2 * q.x * q.z - 2 * q.y * q.w;
+                        nMat.data[2][1] = 2 * q.y * q.z + 2 * q.x * q.w;
+                        nMat.data[0][0] = 1 - 2 * q.y * q.y - 2 * q.z * q.z;
+                        nMat.data[1][1] = 1 - 2 * q.x * q.x - 2 * q.z * q.z;
+                        nMat.data[2][2] = 1 - 2 * q.x * q.x - 2 * q.y * q.y;
+
+                        nMat.updateArray();
+                        return nMat;
+                }
+
                 void updateArray()
                 {
                         loop4([&](int i)
@@ -505,6 +523,10 @@ namespace rvm
                         return newMat;
                 }
                 
+                Mat4 operator*(Quaternion q)
+                {
+                        return Mat4::fromQuaternion(q) * *this;
+                }
 
                 Mat4 operator/(float scale)
                 {
@@ -651,7 +673,7 @@ namespace rvm
                 Mat4 Model = Mat4::Identity();
                 Model = Model * Mat4::translate(pos);
                 Model = Model * Mat4::scale(scale);
-                Model = Quaternion::Elur(rotate) * Model;
+                Model = Model * Quaternion::Elur(rotate);
 
                 Model.updateArray();
 

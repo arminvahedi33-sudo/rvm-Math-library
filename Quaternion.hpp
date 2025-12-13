@@ -3,13 +3,6 @@
 
 #include "math.hpp"
 #include "Vec.hpp"
-#include "Mat.hpp"
-
-namespace rvm {
-        struct Mat4;
-}
-
-
 
 namespace rvm {
 
@@ -41,11 +34,6 @@ namespace rvm {
                         return q;
                 }
 
-                rvm::Mat4 operator*(rvm::Mat4& matrix)
-                {
-                        return matrix * toMatrix();
-                }
-
        
                 Quaternion operator+(const Quaternion& q2)
                 {
@@ -66,25 +54,6 @@ namespace rvm {
                         q.w = w - q2.w;
 
                         return q;
-                }
-
-                
-                rvm::Mat4 toMatrix()
-                {
-                        rvm::Mat4 nMat = rvm::Mat4::Identity();
-
-                        nMat.data[0][1] = 2 * x * y - 2 * z * w;
-                        nMat.data[0][2] = 2 * z * x + 2 * y * w;
-                        nMat.data[1][0] = 2 * x * y + 2 * z * w;
-                        nMat.data[1][2] = 2 * y * z - 2 * x * w;
-                        nMat.data[2][0] = 2 * x * z - 2 * y * w;
-                        nMat.data[2][1] = 2 * y * z + 2 * x * w;
-                        nMat.data[0][0] = 1 - 2 * y * y - 2 * z * z;
-                        nMat.data[1][1] = 1 - 2 * x * x - 2 * z * z;
-                        nMat.data[2][2] = 1 - 2 * x * x - 2 * y * y;
-
-                        nMat.updateArray();
-                        return nMat;
                 }
 
 
