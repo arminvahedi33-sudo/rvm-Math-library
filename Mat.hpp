@@ -50,7 +50,7 @@ namespace rvm
                 {
                 }
 
-                Mat2(const float m[2][2])
+                Mat2(const float (&m)[2][2])
                 {
                         loop2([&](int i)
                         {
@@ -222,7 +222,7 @@ namespace rvm
               {
               }
 
-                Mat3(const float m[3][3])
+                Mat3(const float (&m)[3][3])
                 {
                         loop3([&](int i)
                         {
@@ -392,7 +392,7 @@ namespace rvm
                 {
                 }
 
-                Mat4(const float m[4][4])
+                Mat4(const float (&m)[4][4])
                 {
                         loop4([&](int i)
                         {
