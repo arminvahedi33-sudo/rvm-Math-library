@@ -13,9 +13,13 @@ namespace rvm {
                 float z;
                 float w;
 
-                Quaternion();
+                inline Quaternion()
+                        : x(0), y(0), z(0), w(1)
+                {
 
-                Quaternion(float x, float y, float z, float w)
+                }
+
+                inline Quaternion(float x, float y, float z, float w)
                 {
                         this->x = x;
                         this->y = y;
@@ -23,9 +27,9 @@ namespace rvm {
                         this->w = w;
                 }
 
-                Quaternion operator*(const Quaternion& q2)
+                inline Quaternion operator*(const Quaternion& q2)
                 {
-                        Quaternion q= Quaternion();
+                        Quaternion q;
                         q.w = w * q2.w - x * q2.x - y * q2.y - z * q2.z;
                         q.x = w * q2.x + x * q2.w + y * q2.z - z * q2.y;
                         q.y = w * q2.y - x * q2.z + y * q2.w + z * q2.x;
@@ -35,9 +39,9 @@ namespace rvm {
                 }
 
        
-                Quaternion operator+(const Quaternion& q2)
+                inline Quaternion operator+(const Quaternion& q2)
                 {
-                        Quaternion q= Quaternion();
+                        Quaternion q;
                         q.x = x + q2.x;
                         q.y = y + q2.y;
                         q.z = z + q2.z;
@@ -45,9 +49,9 @@ namespace rvm {
 
                         return q;
                 }
-                Quaternion operator-(const Quaternion& q2)
+                inline Quaternion operator-(const Quaternion& q2)
                 {
-                        Quaternion q= Quaternion();
+                        Quaternion q;
                         q.x = x - q2.x;
                         q.y = y - q2.y;
                         q.z = z - q2.z;
