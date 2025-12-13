@@ -20,10 +20,23 @@ namespace rvm
                         Vec2 nvec(x + vec_2.x, y + vec_2.y);
                         return nvec;
                 }
+
+                
+                Vec2 operator+(float scale)
+                {
+                        Vec2 nvec(x + scale, y + scale);
+                        return nvec;
+                }
            
                 Vec2 operator-(Vec2 vec_2)
                 {
                         Vec2 nvec(x - vec_2.x, y - vec_2.y);
+                        return nvec;
+                }
+
+                Vec2 operator-(float scale)
+                {
+                        Vec2 nvec(x - scale, y - scale);
                         return nvec;
                 }
 
@@ -63,10 +76,21 @@ namespace rvm
                         return nvec;
                 }
 
+                Vec3 operator+(float scale)
+                {
+                        Vec3 nvec(x + scale, y + scale, z + scale);
+                        return nvec;
+                }
 
                 Vec3 operator-(Vec3  vec_2)
                 {
                         Vec3 nvec(x - vec_2.x, y - vec_2.y, z - vec_2.z);
+                        return nvec;
+                }
+
+                Vec3 operator-(float scale)
+                {
+                        Vec3 nvec(x - scale, y - scale, z - scale);
                         return nvec;
                 }
 
@@ -108,9 +132,21 @@ namespace rvm
                         return nvec;
                 }
 
+                Vec4 operator+(float scale)
+                {
+                        Vec4 nvec(x + scale, y + scale, z + scale, w + scale);
+                        return nvec;
+                }
+
                 Vec4 operator-(Vec4  vec_2)
                 {
                         Vec4 nvec(x - vec_2.x, y - vec_2.y, z - vec_2.z, w - vec_2.w);
+                        return nvec;
+                }
+
+                Vec4 operator-(float scale)
+                {
+                        Vec4 nvec(x - scale, y - scale, z - scale, w - scale);
                         return nvec;
                 }
 
@@ -129,6 +165,22 @@ namespace rvm
                 } 
 
         };
+
+        // nagtion vector
+
+        inline Vec2 negation(Vec2 vec)
+        {
+                return Vec2(-vec.x, -vec.y);
+        }
+        inline Vec3 negation(Vec3 vec)
+        {
+                return Vec3(-vec.x, -vec.y, -vec.z);
+        }
+        inline Vec4 negation(Vec4 vec)
+        {
+                return Vec4(-vec.x, -vec.y, -vec.z, -vec.w);
+        }
+
 
         // dot function for Vec all type 
         inline float dot(Vec2 vec_1, Vec2 vec_2)
