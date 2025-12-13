@@ -25,7 +25,7 @@ namespace rvm {
 
                 Quaternion operator*(const Quaternion& q2)
                 {
-                        Quaternion q;
+                        Quaternion q= Quaternion();
                         q.w = w * q2.w - x * q2.x - y * q2.y - z * q2.z;
                         q.x = w * q2.x + x * q2.w + y * q2.z - z * q2.y;
                         q.y = w * q2.y - x * q2.z + y * q2.w + z * q2.x;
@@ -37,7 +37,7 @@ namespace rvm {
        
                 Quaternion operator+(const Quaternion& q2)
                 {
-                        Quaternion q;
+                        Quaternion q= Quaternion();
                         q.x = x + q2.x;
                         q.y = y + q2.y;
                         q.z = z + q2.z;
@@ -47,7 +47,7 @@ namespace rvm {
                 }
                 Quaternion operator-(const Quaternion& q2)
                 {
-                        Quaternion q;
+                        Quaternion q= Quaternion();
                         q.x = x - q2.x;
                         q.y = y - q2.y;
                         q.z = z - q2.z;
@@ -59,12 +59,12 @@ namespace rvm {
 
                 static Quaternion RotationQ(float Angle, rvm::Vec3 scale)
                 {
-                        Quaternion q;
-                        float A = deg2rad(Angle * 0.5);
-                        q.w = cos(A);
-                        q.x = sin(A * scale.x);
-                        q.y = sin(A * scale.y);
-                        q.z = sin(A * scale.z);
+                        Quaternion q = Quaternion();
+                        float A = rvm::deg2rad(Angle * 0.5);
+                        q.w = rvm::cos(A);
+                        q.x = rvm::sin(A * scale.x);
+                        q.y = rvm::sin(A * scale.y);
+                        q.z = rvm::sin(A * scale.z);
 
                         return q;
                 }
