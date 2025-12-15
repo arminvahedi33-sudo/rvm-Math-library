@@ -709,22 +709,22 @@ namespace rvm
 
         // ------------------------- View Matrix ------------------------ //
         
-        static Mat4 LockAt(rvm::Vec3 eye, rvm::Vec3 center, rvm::Vec3 up)
+        static Mat4 LookAt(rvm::Vec3 eye, rvm::Vec3 center, rvm::Vec3 up)
         {
                 rvm::Vec3 f = rvm::normilized(center - eye);
                 rvm::Vec3 s = rvm::normilized(rvm::cross(f, up));
-                rvm::Vec3 u = rvm::cross(s, f);
+                rvm::Vec3 u = rvm::cross(f, s);
 
-                Mat4 nMat((float[4][4]){{s.x, u.x, -f.x, 0},
-                                        {s.y, u.y, -f.y, 0},
-                                        {s.z, u.z, -f.z, 0},
-                                        {-rvm::dot(s, eye), -rvm::dot(u, eye), rvm::dot(f, eye), 1}
-                                });
+                Mat4 nMat((float[4][4]){
+                        {s.x,  s.y,  s.z, -rvm::dot(s, eye)},
+                        {u.x,  u.y,  u.z, -rvm::dot(u, eye)},
+                        {-f.x, -f.y, -f.z,  rvm::dot(f, eye)},
+                        {0,    0,    0,     1 }
+                                        });
 
                 nMat.updateArray();
                 return nMat;
         }
-
         // -------------------------------------------------------------- //
 
         };
